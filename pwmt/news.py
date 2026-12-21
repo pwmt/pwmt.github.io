@@ -1,13 +1,8 @@
-import yaml
-import itertools
-import io
-import re
-from unidecode import unidecode
-from flask import url_for
-import werkzeug
 import os
-import codecs
+import re
 
+import yaml
+from unidecode import unidecode
 
 _punct_re = re.compile(r'\W+')
 
@@ -19,7 +14,7 @@ def slugify(text, delim='-'):
     return delim.join(result)
 
 
-class NewsItem():
+class NewsItem:
 
     def __init__(self, filepath=None):
         self.path = filepath
@@ -35,7 +30,7 @@ class NewsItem():
             self.meta["categories"] = []
 
     def __parse_file(self, filepath):
-        with codecs.open(filepath, 'r', 'utf8') as fd:
+        with open(filepath, encoding="utf-8") as fd:
             content = fd.readlines()
 
             head = ""
@@ -80,7 +75,7 @@ class NewsItem():
         self.meta[key] = value
 
 
-class NewsManager():
+class NewsManager:
 
     suffix = ".md"
     posts = []

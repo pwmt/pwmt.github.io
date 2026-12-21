@@ -1,8 +1,9 @@
-from flask import Flask
-from flaskext.markdown import Markdown
-from flask_assets import Environment, Bundle
-from flask_frozen import Freezer
 import os
+
+from flask import Flask
+from flask_frozen import Freezer
+
+from pwmt.markdown import render_markdown
 
 # read configuration
 app = Flask(__name__, instance_relative_config=True)
@@ -10,32 +11,16 @@ app.config.from_object('config')
 
 freezer = Freezer(app)
 
-# setup sass css
-assets = Environment(app)
-assets.load_path = [os.path.join(os.path.dirname(__file__), 'assets'), os.path.join(os.path.dirname(__file__), 'node_modules')]
-assets.config['LIBSASS_INCLUDES'] = assets.load_path
-# sass(app, input_dir='assets/scss', output_dir='css')
-
-css = Bundle(
-    Bundle(
-        'scss/pwmt.scss',
-        filters='pyscss',
-        depends=('**/*.scss', '**/**/*.scss'),
-    ),
-    output='dist/pwmt.css'
-)
-
-assets.register('app-css', css)
-
-# setup markdown
-Markdown(app, extensions=['codehilite', 'extra', 'toc'])
+app.add_template_filter(render_markdown, "markdown")
 
 # project manager
 from pwmt.project import ProjectManager
+
 project_manager = ProjectManager(app)
 
 # news
 from pwmt.news import NewsManager
+
 news_dir = os.path.join(app.root_path, "..", app.config['NEWS_PATH'])
 news_manager = NewsManager()
 news_manager.read_directory(news_dir)
@@ -44,6 +29,7 @@ app.jinja_env.globals['projects'] = project_manager.getAll()
 
 # page manager
 from pwmt.page import PageManager
+
 root = os.path.join(app.root_path, "..", app.config['PAGE_PATH'])
 page_manager = PageManager(root)
 

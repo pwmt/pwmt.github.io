@@ -1,7 +1,9 @@
 #!/usr/bin/python
 
 import click
+
 from pwmt import app, freezer
+
 
 @click.group()
 def cli():

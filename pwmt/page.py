@@ -1,10 +1,9 @@
-from pwmt import app
-import io
 import os
-import yaml
-import itertools
-from werkzeug.utils import cached_property
 from pathlib import Path
+
+import yaml
+from werkzeug.utils import cached_property
+
 
 class Page:
 

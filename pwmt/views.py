@@ -1,13 +1,16 @@
-from pwmt import app, project_manager, news_manager, page_manager, freezer
-from flask import render_template, send_file, abort, request, url_for
-from flask_paginate import Pagination
-from pygments.formatters import HtmlFormatter as PygmentsHtmlFormatter
-from urllib.parse import urljoin
-from feedgen.feed import FeedGenerator
+import os
 from datetime import datetime
 from pathlib import Path
-import os
+from urllib.parse import urljoin
+
 import pytz
+import sass
+from feedgen.feed import FeedGenerator
+from flask import abort, render_template, request, send_file, url_for
+from flask_paginate import Pagination
+from pygments.formatters import HtmlFormatter as PygmentsHtmlFormatter
+
+from pwmt import app, freezer, news_manager, page_manager, project_manager
 
 
 def url_for_other_page(page):
@@ -273,6 +276,12 @@ def page():
 @app.errorhandler(404)
 def page_not_found(e):
     return render_template('404.html')
+
+
+@app.route('/static/dist/pwmt.css')
+def pwmt_css():
+    source = Path(app.root_path) / "assets/scss/pwmt.scss"
+    return sass.compile(filename=str(source)), 200, {"Content-Type": "text/css"}
 
 
 @app.route('/static/css/pygments.css')

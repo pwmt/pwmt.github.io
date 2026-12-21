@@ -1,8 +1,6 @@
-from pwmt import app
+from markdown import markdown
+from markupsafe import Markup
 
-import markdown as markdown_module
 
-
-@app.template_filter()
 def render_markdown(text):
-    return markdown_module.markdown(text, ['codehilite', 'extra', 'toc'])
+    return Markup(markdown(text, extensions=['codehilite', 'extra', 'toc']))

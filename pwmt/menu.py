@@ -1,6 +1,5 @@
-import os
 
-class MenuItem():
+class MenuItem:
     "Represents a menu item"
 
     def __init__(self, caption, endpoint="#"):
@@ -36,7 +35,7 @@ class MenuItem():
         self.items.append(item)
 
 
-class Menu():
+class Menu:
     "Represents a menu"
 
     def __init__(self, html_class="nav"):

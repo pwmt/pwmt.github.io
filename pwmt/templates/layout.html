@@ -19,9 +19,7 @@
     />
     <link href="{{ url_for('pygments_css') }}" rel="stylesheet" />
 
-    {% assets "app-css" %}
-    <link rel="stylesheet" href="{{ ASSET_URL }}" />
-    {% endassets %}
+    <link rel="stylesheet" href="{{ url_for('pwmt_css') }}" />
 
     <link
       rel="shortcut icon"

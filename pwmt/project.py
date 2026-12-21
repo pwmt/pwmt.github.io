@@ -1,9 +1,9 @@
-import os
-import io
 import json
-from pwmt.page import PageManager
+import os
+
 from pwmt.menu import Menu, MenuItem
 from pwmt.news import NewsItem
+from pwmt.page import PageManager
 
 
 def calculate_sha2_of_file(filepath):
@@ -12,7 +12,7 @@ def calculate_sha2_of_file(filepath):
         return hashlib.sha256(f.read()).hexdigest()
 
 
-class Version():
+class Version:
 
     def __init__(self, project, meta):
         self.project = project
@@ -36,7 +36,6 @@ class Version():
             self.sha2 = calculate_sha2_of_file(self.path)
         except:
             print(f"Can not read file for version '{self.project.name}-{self.name}'")
-            pass
 
     def getNewsItem(self):
         news = NewsItem()
@@ -60,7 +59,7 @@ class Version():
         return news
 
 
-class Project():
+class Project:
 
     def __init__(self, name, path):
         self.name = name
@@ -125,7 +124,7 @@ class Project():
         return menu
 
 
-class ProjectManager():
+class ProjectManager:
 
     def __init__(self, app=None):
         self.projects = []
