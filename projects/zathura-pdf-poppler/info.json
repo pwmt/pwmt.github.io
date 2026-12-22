@@ -7,6 +7,13 @@
   },
   "versions" : [
       {
+        "name": "2026.12.22",
+        "date": "2026/12/22",
+        "changelog": [
+          "Implement new API"
+        ]
+      },
+      {
         "name": "2026.07.18",
         "date": "2026/07/18",
         "changelog": [
