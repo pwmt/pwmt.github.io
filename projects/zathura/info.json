@@ -3,6 +3,25 @@
   "description": "a document viewer",
   "versions" : [
       {
+        "name": "2026.12.22",
+        "date": "2026/12/22",
+        "changelog" : [
+          "Require Gtk 4.14",
+          "Add keyboard text selection and allow copying text across pages (#443, #748)",
+          "Preview link targets on hover (#577)",
+          "Improve scrolling performance at fractional scales and fix pointer tracking while dragging (#997, #998)",
+          "Fix page positioning while pages load and keep the target page selected after jumps and link navigation (#1049, #1091)",
+          "Update display resolution when moving a window between monitors (#1084)",
+          "Fix crashes when closing a window and preserve the last page and zoom level",
+          "Fix memory leaks and enforce the page cache limit for preloaded pages",
+          "Fix mouse button mappings, uppercase quickmarks and search wraparound",
+          "Fix SyncTeX forward searches at startup and preserve the view when no match is found",
+          "Prevent argument injection when following links, launching external commands or opening multiple files",
+          "Tighten sandbox restrictions and fix sandbox compatibility with comic books, PDF signatures and RISC-V systems",
+          "Various fixes and improvements"
+        ]
+      },
+      {
         "name": "2026.10.23",
         "date": "2026/10/23",
         "changelog" : [
