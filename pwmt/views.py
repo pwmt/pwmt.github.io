@@ -250,8 +250,8 @@ def project():
     for project in projects:
         yield {'project_name': project.name}
 
-        for path in project.pageManager._pages.keys():
-            yield {'project_name': project.name, 'path': path}
+        for path in project.pageManager.getAll():
+            yield {'project_name': project.name, 'path': path.removeprefix("/")}
 
 
 @app.route('/<path:path>/')
